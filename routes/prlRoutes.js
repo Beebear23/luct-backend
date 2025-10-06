@@ -5,10 +5,10 @@ const lecturerController = require('../controllers/lecturerController');
 const prlController = require('../controllers/prlController'); // 👈 NEW
 
 // PRL can view all lecturer reports
-router.get('/prl/reports', lecturerController.getReports);
+router.get('/reports', lecturerController.getReports);
 
 // PRL can add feedback
-router.post('/prl/report/:id/feedback', lecturerController.addFeedback);
+router.post('/report/:id/feedback', lecturerController.addFeedback);
 
 // NEW: PRL modules
 router.get('/courses', prlController.getPRLCourses);

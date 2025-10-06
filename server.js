@@ -1,6 +1,7 @@
 // backend/server.js
 const express = require('express');
 const cors = require('cors');
+const pool = require('./db');
 
 const app = express();
 
@@ -20,6 +21,11 @@ app.use('/api/prl', prlRoutes);
 app.use('/api/pl', plRoutes);
 app.use('/api/student', studentRoutes);
 
+// Test route
+app.get('/api/test', (req, res) => {
+  res.json({ message: 'Backend is working!' });
+});
+
 // Start server
-const PORT = process.env.PORT || 5000; // 👈 Use environment PORT
+const PORT = process.env.PORT || 5000; //Use environment PORT
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
