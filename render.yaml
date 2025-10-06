@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: luct-backend
+    env: node
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 10000
+
+databases:
+  - name: luct-db
+    databaseName: Reporting LUCT appl
+    region: frankfurt
